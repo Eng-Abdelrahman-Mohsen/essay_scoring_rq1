@@ -1,0 +1,192 @@
+{
+  "created_utc": "2026-12-15T20:02:02.158538+00:00",
+  "research_question": "Does rubric-aware prompting improve criterion-level essay scoring?",
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "seed": 42,
+  "test_fraction": 0.2,
+  "held_out_essays": 782,
+  "criteria": [
+    "cohesion",
+    "syntax",
+    "vocabulary",
+    "phraseology",
+    "grammar",
+    "conventions"
+  ],
+  "conditions": [
+    "full",
+    "names",
+    "shuffled"
+  ],
+  "repeats": 2,
+  "bootstrap_replicates": 1000,
+  "metrics": {
+    "Mean baseline": {
+      "mean_qwk": 0.0,
+      "mean_mae": 0.5059676044330775,
+      "per_criterion_qwk": {
+        "cohesion": 0.0,
+        "syntax": 0.0,
+        "vocabulary": 0.0,
+        "phraseology": 0.0,
+        "grammar": 0.0,
+        "conventions": 0.0
+      },
+      "per_criterion_mae": {
+        "cohesion": 0.5147058823529411,
+        "syntax": 0.49808184143222506,
+        "vocabulary": 0.4367007672634271,
+        "phraseology": 0.5159846547314578,
+        "grammar": 0.5498721227621484,
+        "conventions": 0.520460358056266
+      }
+    },
+    "Ridge TF-IDF": {
+      "mean_qwk": 0.4473764954671538,
+      "mean_mae": 0.41165814151747654,
+      "per_criterion_qwk": {
+        "cohesion": 0.4154969534752473,
+        "syntax": 0.4523602896009007,
+        "vocabulary": 0.47706251740031547,
+        "phraseology": 0.46550634612339525,
+        "grammar": 0.4351669343295508,
+        "conventions": 0.4386659318735133
+      },
+      "per_criterion_mae": {
+        "cohesion": 0.42071611253196933,
+        "syntax": 0.4092071611253197,
+        "vocabulary": 0.3459079283887468,
+        "phraseology": 0.41368286445012786,
+        "grammar": 0.4514066496163683,
+        "conventions": 0.4290281329923274
+      }
+    },
+    "LLM full": {
+      "mean_qwk": 0.12224382300251407,
+      "mean_mae": 0.49413895993179885,
+      "per_criterion_qwk": {
+        "cohesion": 0.13801663609922377,
+        "syntax": 0.1233419917460854,
+        "vocabulary": 0.1254164179759083,
+        "phraseology": 0.12478063388234117,
+        "grammar": 0.09761486786976581,
+        "conventions": 0.12429239044175999
+      },
+      "per_criterion_mae": {
+        "cohesion": 0.5006393861892583,
+        "syntax": 0.4789002557544757,
+        "vocabulary": 0.43925831202046034,
+        "phraseology": 0.5012787723785166,
+        "grammar": 0.5377237851662404,
+        "conventions": 0.5070332480818415
+      }
+    },
+    "LLM names": {
+      "mean_qwk": 0.19061400771737322,
+      "mean_mae": 0.4874254049445866,
+      "per_criterion_qwk": {
+        "cohesion": 0.18381759134050024,
+        "syntax": 0.22352853013960627,
+        "vocabulary": 0.10218673233263986,
+        "phraseology": 0.2176105807580475,
+        "grammar": 0.20734713559817597,
+        "conventions": 0.2091934761352694
+      },
+      "per_criterion_mae": {
+        "cohesion": 0.5063938618925832,
+        "syntax": 0.46035805626598464,
+        "vocabulary": 0.43861892583120204,
+        "phraseology": 0.49744245524296676,
+        "grammar": 0.5262148337595908,
+        "conventions": 0.4955242966751918
+      }
+    },
+    "LLM shuffled": {
+      "mean_qwk": 0.12544703085997985,
+      "mean_mae": 0.4973358908780903,
+      "per_criterion_qwk": {
+        "cohesion": 0.12978958398232854,
+        "syntax": 0.1367691466721861,
+        "vocabulary": 0.11680946980166407,
+        "phraseology": 0.14337956060648682,
+        "grammar": 0.10134975136159119,
+        "conventions": 0.12458467273562235
+      },
+      "per_criterion_mae": {
+        "cohesion": 0.5076726342710998,
+        "syntax": 0.4820971867007673,
+        "vocabulary": 0.44437340153452687,
+        "phraseology": 0.4961636828644501,
+        "grammar": 0.5415601023017903,
+        "conventions": 0.5121483375959079
+      }
+    }
+  },
+  "checkpoint_completion": [
+    {
+      "condition": "full",
+      "repeat": 0,
+      "successful_essays": 782,
+      "expected_essays": 782,
+      "complete": true
+    },
+    {
+      "condition": "full",
+      "repeat": 1,
+      "successful_essays": 782,
+      "expected_essays": 782,
+      "complete": true
+    },
+    {
+      "condition": "names",
+      "repeat": 0,
+      "successful_essays": 782,
+      "expected_essays": 782,
+      "complete": true
+    },
+    {
+      "condition": "names",
+      "repeat": 1,
+      "successful_essays": 782,
+      "expected_essays": 782,
+      "complete": true
+    },
+    {
+      "condition": "shuffled",
+      "repeat": 0,
+      "successful_essays": 782,
+      "expected_essays": 782,
+      "complete": true
+    },
+    {
+      "condition": "shuffled",
+      "repeat": 1,
+      "successful_essays": 782,
+      "expected_essays": 782,
+      "complete": true
+    }
+  ],
+  "exported_files": [
+    "results/figures/confusion_full.png",
+    "results/figures/mae_by_criterion.png",
+    "results/figures/qwk_by_criterion.png",
+    "results/outputs/main_all_results.csv",
+    "results/outputs/main_full_r0.jsonl",
+    "results/outputs/main_full_r1.jsonl",
+    "results/outputs/main_names_r0.jsonl",
+    "results/outputs/main_names_r1.jsonl",
+    "results/outputs/main_shuffled_r0.jsonl",
+    "results/outputs/main_shuffled_r1.jsonl",
+    "results/outputs/pilot_full_r0.jsonl",
+    "results/splits/split.json",
+    "results/tables/bias_and_compression.csv",
+    "results/tables/human_reliability_reference.csv",
+    "results/tables/largest_errors.csv",
+    "results/tables/mae_table.csv",
+    "results/tables/paired_differences.csv",
+    "results/tables/qwk_table.csv",
+    "results/tables/repeat_consistency_qwk.csv"
+  ],
+  "missing_expected_items": [],
+  "note": "This export collects existing outputs; it does not rerun inference."
+}

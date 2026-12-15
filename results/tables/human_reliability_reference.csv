@@ -1,0 +1,7 @@
+criterion,human_pre_adjudication_cohens_kappa,interpretation
+cohesion,0.562,Contextual human-agreement reference; not directly comparable to QWK
+syntax,0.559,Contextual human-agreement reference; not directly comparable to QWK
+vocabulary,0.518,Contextual human-agreement reference; not directly comparable to QWK
+phraseology,0.561,Contextual human-agreement reference; not directly comparable to QWK
+grammar,0.593,Contextual human-agreement reference; not directly comparable to QWK
+conventions,0.58,Contextual human-agreement reference; not directly comparable to QWK
