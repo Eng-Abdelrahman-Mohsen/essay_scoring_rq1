@@ -1,150 +1,179 @@
-# Essay Scoring: Does Rubric-Aware Prompting Improve Criterion-Level Scoring?
+# Rubric-Aware LLM Essay Scoring: An Experimental Study
 
-## Overview
+## Project Overview
 
-This project investigates whether providing detailed rubric descriptions to a large language model (LLM) improves automated essay scoring at the criterion level. It compares three prompting conditions on the same held-out essays:
+This project investigates whether providing detailed scoring rubric descriptors to a Large Language Model (LLM) improves automated essay scoring at the criterion level.
 
-- **Full Rubric:** the model receives the complete rubric descriptions for the six scoring criteria.
-- **Names Only:** the model receives the criterion names without their detailed descriptions.
-- **Shuffled Rubric:** rubric descriptions are presented in a shuffled order, breaking the intended criterion-to-description alignment.
-
-The study evaluates whether rubric-aware prompting improves agreement with human-assigned scores.
+The study evaluates the effect of different prompting strategies using the Feedback Prize – ELLIPSE dataset and the Qwen2.5-7B-Instruct model.
 
 ## Research Question
 
-**RQ1: Does rubric-aware prompting improve criterion-level essay scoring?**
-
-The preregistered hypotheses and experimental design are documented in [`HYPOTHESIS.md`](HYPOTHESIS.md).
+**Does rubric-aware prompting improve criterion-level essay scoring?**
 
 ## Dataset
 
-The experiment uses the **Feedback Prize – English Language Learning (ELLIPSE)** dataset.
+The experiments use the **Feedback Prize – ELLIPSE** dataset.
 
-| Property | Value |
-|---|---:|
-| Essays | 3,911 |
-| Training partition | 3,129 |
-| Held-out test partition | 782 |
-| Split | Fixed 80/20 split |
-| Random seed | 42 |
-| Score scale | 1.0–5.0, in 0.5-point increments |
+- Total essays: 3,911
+- Scoring criteria: 6
+- Scoring range: 1.0–5.0
+- Experimental output step: 0.5
 
-The six scoring criteria are **cohesion, syntax, vocabulary, phraseology, grammar, and conventions**.
+### Scoring Criteria
 
-## Experimental Setup
+1. Cohesion
+2. Syntax
+3. Vocabulary
+4. Phraseology
+5. Grammar
+6. Conventions
 
-| Component | Configuration |
+The official ELLIPSE scoring rubric is provided in `config/rubric.json`.
+
+## Experimental Design
+
+The dataset was divided using a fixed 80/20 train-test split with random seed 42.
+
+The held-out test set contains 782 essays and was not used for model tuning.
+
+Three prompting conditions were evaluated:
+
+| Condition | Description |
 |---|---|
-| LLM | Qwen2.5-7B-Instruct |
-| Prompting conditions | Full Rubric, Names Only, Shuffled Rubric |
-| Repeats per condition | 2 |
-| Held-out essays per repeat | 782 |
-| Planned LLM predictions | 4,692 |
-| Completed valid predictions | 4,692 |
+| Full Rubric | The model receives the complete scoring descriptors for each criterion. |
+| Names Only | The model receives criterion names without detailed rubric descriptors. |
+| Shuffled Rubric | The model receives rubric descriptors in a shuffled order. |
 
-The same fixed held-out partition is used across all conditions and repeats. The saved prediction files are retained as checkpoints so that the analysis can be reproduced without running the original LLM inference again.
+Each condition was executed twice to assess repeatability.
 
-## Evaluation
+### Model
 
-- **Quadratic Weighted Kappa (QWK):** measures agreement between predicted and human scores while penalizing larger disagreements more strongly.
-- **Mean Absolute Error (MAE):** measures the average absolute difference between predicted and human scores.
-- **Bootstrap confidence intervals:** quantify uncertainty around the reported metrics.
-- **Prediction coverage:** checks whether all expected essays have valid predictions for all six criteria.
-- **Repeat consistency:** assesses agreement between repeated runs.
+- Model: Qwen2.5-7B-Instruct
+- Evaluation: Held-out test set
+- Repetitions: 2 per condition
 
-Two comparison baselines are included: a training-mean baseline and a Ridge TF-IDF model.
+### Baselines
 
-## Results
+Two baseline approaches were included:
 
-The table reports the final mean QWK and MAE across the six criteria, with bootstrap 95% confidence intervals.
+- **Mean Baseline:** Predicts the training-set mean score for each criterion.
+- **Ridge TF-IDF:** Uses TF-IDF text features with Ridge Regression.
 
-| Method | Mean QWK | QWK 95% CI | Mean MAE | MAE 95% CI |
-|---|---:|---:|---:|---:|
-| Mean baseline | 0.0000 | [0.0000, 0.0000] | 0.5060 | [0.4854, 0.5280] |
-| Ridge TF-IDF | 0.4474 | [0.4163, 0.4755] | 0.4117 | [0.3977, 0.4276] |
-| LLM – Full Rubric | 0.0060 | [-0.0250, 0.0352] | 0.5291 | [0.5063, 0.5520] |
-| LLM – Names Only | -0.0001 | [-0.0307, 0.0279] | 0.5482 | [0.5257, 0.5726] |
-| LLM – Shuffled Rubric | -0.0050 | [-0.0360, 0.0239] | 0.5338 | [0.5099, 0.5565] |
+## Evaluation Metrics
 
-### Main Findings
+The study uses:
 
-1. The Full Rubric condition did not show a meaningful improvement over Names Only or Shuffled Rubric.
-2. All three LLM conditions produced very low mean QWK values in this experiment.
-3. Ridge TF-IDF substantially outperformed the three LLM prompting conditions on both mean QWK and mean MAE.
-4. The observed results do **not support the hypothesis** that providing detailed rubric descriptions improves criterion-level scoring under this model and experimental setup.
+- **Quadratic Weighted Kappa (QWK):** Measures agreement between predicted and actual scores while accounting for the degree of disagreement.
+- **Mean Absolute Error (MAE):** Measures the average absolute difference between predicted and actual scores.
+- **Bootstrap Confidence Intervals:** Estimates uncertainty around evaluation metrics.
+- **Prediction Coverage:** Checks whether predictions are available for all test essays and criteria.
+- **Repeat Consistency:** Measures agreement between repeated model runs.
 
-These findings are specific to the selected dataset, model, prompts, and evaluation design. They should not be interpreted as evidence that rubric-aware prompting cannot help other models or tasks.
+## Experimental Results
 
-## Prediction Coverage and Data Integrity
+The following table reports the mean performance across all six scoring criteria.
 
-The final experiment status report confirms:
+| Method | Mean QWK | Mean MAE |
+|---|---:|---:|
+| Mean Baseline | 0.0000 | 0.5060 |
+| Ridge TF-IDF | **0.4474** | **0.4117** |
+| LLM – Full Rubric | 0.0060 | 0.5291 |
+| LLM – Names Only | -0.0001 | 0.5482 |
+| LLM – Shuffled Rubric | -0.0050 | 0.5338 |
 
-- 782 expected held-out essays for each condition and repeat.
-- 782 unique successful essay IDs and 782 complete six-criterion records in every checkpoint.
-- 4,692 completed predictions out of 4,692 planned predictions.
-- Zero missing or invalid predictions after repeat aggregation for each condition.
-- Zero malformed JSONL lines in the checkpoint files.
+### Key Findings
 
-The Full Rubric, repeat 0 checkpoint contains 784 raw records, but 782 unique successful essay IDs and 782 complete essays; the two additional raw records do not represent additional held-out essays.
+1. The Full Rubric condition achieved the highest QWK among the three LLM prompting conditions.
+2. However, all three LLM conditions achieved QWK values close to zero.
+3. The Ridge TF-IDF baseline substantially outperformed all LLM conditions in both QWK and MAE.
+4. Providing full rubric descriptors did not produce a meaningful improvement in criterion-level scoring under the evaluated experimental setup.
+5. The shuffled rubric condition showed lower repeat consistency than the other two prompting conditions.
 
-For the headline metrics, missing LLM values are handled using the training-partition criterion mean, matching the original analysis policy. Coverage is reported separately. In this completed run, no predictions were missing after aggregation.
+### Interpretation
+
+The results do not provide evidence that rubric-aware prompting improves criterion-level essay scoring in this experimental setup.
+
+Although the Full Rubric condition performed slightly better than Names Only and Shuffled Rubric, its overall QWK remained close to zero.
+
+These findings are limited to the selected dataset, model, prompting strategies, and experimental configuration. They should not be generalized to all LLMs or essay-scoring systems.
 
 ## Repository Structure
 
-The intended repository layout is:
-
 ```text
 essay_scoring_rq1/
-├── HYPOTHESIS.md
-├── README.md
-├── notebooks/
-│   └── essay-scoring.ipynb
+│
 ├── config/
 │   └── rubric.json
-└── results/
-    ├── tables/
-    ├── figures/
-    └── reports/
+│
+├── notebooks/
+│   ├── 01_experiment_and_inference.ipynb
+│   └── 02_final_analysis.ipynb
+│
+├── results/
+│   ├── figures/
+│   │   ├── confusion_full.png
+│   │   ├── mae_by_criterion.png
+│   │   ├── prediction_score_distributions.png
+│   │   └── qwk_by_criterion.png
+│   │
+│   ├── tables/
+│   │   ├── qwk_table.csv
+│   │   ├── mae_table.csv
+│   │   ├── metric_detail_with_ci.csv
+│   │   ├── paired_differences.csv
+│   │   ├── prediction_coverage.csv
+│   │   └── repeat_consistency_qwk.csv
+│   │
+│   ├── reports/
+│   │   ├── FINAL_ANALYSIS_REPORT.md
+│   │   └── experiment_status.json
+│   │
+│   └── splits/
+│       └── split.json
+│
+├── HYPOTHESIS.md
+├── README.md
+└── REPRODUCIBILITY.md
 ```
 
-The `results/` directory contains the exported analysis tables, figures, and reports. The complete prediction checkpoints are stored separately from the analysis outputs.
+## Reproducibility
 
-## Reproducing the Analysis
+The repository separates the experiment and inference stage from the final analysis stage.
 
-The final analysis workflow uses the saved prediction checkpoints. It **does not regenerate LLM predictions**.
+- `01_experiment_and_inference.ipynb`: Contains the experimental setup, prompting conditions, and model inference workflow.
+- `02_final_analysis.ipynb`: Performs the final evaluation, statistical analysis, and visualization using saved prediction outputs.
 
-1. Clone or download this repository.
-2. Obtain the Feedback Prize – ELLIPSE training data from its official Kaggle source, subject to the dataset's access and use terms. The dataset itself is not redistributed in this repository.
-3. Make the six saved checkpoint files available to the notebook, preserving their expected filenames:
-   - `main_full_r0.jsonl`
-   - `main_full_r1.jsonl`
-   - `main_names_r0.jsonl`
-   - `main_names_r1.jsonl`
-   - `main_shuffled_r0.jsonl`
-   - `main_shuffled_r1.jsonl`
-4. Make the rubric configuration and fixed split file available at the paths expected by the notebook.
-5. Run the final analysis cells to restore predictions and regenerate the tables, confidence intervals, and figures.
+The saved predictions can be used to reproduce the analysis without running the LLM inference again.
 
-The original LLM inference requires a separate model environment and compute resources. It is not necessary when reproducing the analysis from the complete saved checkpoints.
+The experiment configuration, rubric, dataset split, and result files are retained in the repository to support reproducibility.
+
+## Results and Visualizations
+
+The `results/figures/` directory contains visualizations of:
+
+- QWK by scoring criterion.
+- MAE by scoring criterion.
+- Prediction score distributions.
+- Confusion matrix for the Full Rubric condition.
+
+The `results/tables/` directory contains detailed evaluation metrics, confidence intervals, prediction coverage, paired comparisons, and repeat consistency results.
 
 ## Limitations
 
-- The experiment evaluates one LLM, Qwen2.5-7B-Instruct.
-- The evaluation uses one fixed held-out partition from one dataset.
-- Each prompting condition has two repeats; additional repeats could provide a stronger estimate of run-to-run variability.
-- Results may depend on model choice, prompt construction, decoding settings, and the scoring rubric.
-- The Ridge TF-IDF baseline is a strong comparator in this experiment, but its performance does not establish that it will outperform LLMs on other datasets or scoring tasks.
+- The study evaluates one primary LLM.
+- The experiment uses one essay-scoring dataset.
+- Model predictions may vary across repeated runs.
+- The results reflect the selected prompting strategies and experimental configuration.
+- The study does not establish that rubric-aware prompting is ineffective for all models or datasets.
 
-## Future Work
+## Research Documentation
 
-Potential follow-up experiments include testing additional LLMs, increasing the number of repeats, evaluating criterion-specific prompts, and investigating evidence-grounded scoring or fine-tuning approaches.
+- `HYPOTHESIS.md`: Preregistered research hypotheses and experimental design.
+- `REPRODUCIBILITY.md`: Instructions and details for reproducing the experiment and analysis.
+- `config/rubric.json`: Official ELLIPSE scoring rubric descriptors and definitions.
 
 ## Author
 
 **Abdelrahman Mohsen**
 
-GitHub: [Abdo281202](https://github.com/Abdo281202)
-
----
-
-*This repository documents the RQ1 experiment on rubric-aware prompting for criterion-level essay scoring.*
+GitHub: [@Eng-Abdelrahman-Mohsen](https://github.com/Eng-Abdelrahman-Mohsen)
