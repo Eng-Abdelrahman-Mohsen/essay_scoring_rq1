@@ -1,0 +1,84 @@
+{
+  "dataset_rows": 3911,
+  "training_essays": 3129,
+  "held_out_essays": 782,
+  "conditions": [
+    "full",
+    "names",
+    "shuffled"
+  ],
+  "repeats": 2,
+  "planned_predictions": 4692,
+  "complete_predictions": 4692,
+  "all_4692_valid": true,
+  "missing_after_repeat_aggregation": {
+    "full": 0,
+    "names": 0,
+    "shuffled": 0
+  },
+  "coverage": [
+    {
+      "condition": "full",
+      "repeat": 0,
+      "raw_records": 784,
+      "unique_successful_ids": 782,
+      "complete_six_criterion_essays": 782,
+      "expected": 782,
+      "missing_or_invalid": 0,
+      "malformed_json_lines": 0
+    },
+    {
+      "condition": "full",
+      "repeat": 1,
+      "raw_records": 782,
+      "unique_successful_ids": 782,
+      "complete_six_criterion_essays": 782,
+      "expected": 782,
+      "missing_or_invalid": 0,
+      "malformed_json_lines": 0
+    },
+    {
+      "condition": "names",
+      "repeat": 0,
+      "raw_records": 782,
+      "unique_successful_ids": 782,
+      "complete_six_criterion_essays": 782,
+      "expected": 782,
+      "missing_or_invalid": 0,
+      "malformed_json_lines": 0
+    },
+    {
+      "condition": "names",
+      "repeat": 1,
+      "raw_records": 782,
+      "unique_successful_ids": 782,
+      "complete_six_criterion_essays": 782,
+      "expected": 782,
+      "missing_or_invalid": 0,
+      "malformed_json_lines": 0
+    },
+    {
+      "condition": "shuffled",
+      "repeat": 0,
+      "raw_records": 782,
+      "unique_successful_ids": 782,
+      "complete_six_criterion_essays": 782,
+      "expected": 782,
+      "missing_or_invalid": 0,
+      "malformed_json_lines": 0
+    },
+    {
+      "condition": "shuffled",
+      "repeat": 1,
+      "raw_records": 782,
+      "unique_successful_ids": 782,
+      "complete_six_criterion_essays": 782,
+      "expected": 782,
+      "missing_or_invalid": 0,
+      "malformed_json_lines": 0
+    }
+  ],
+  "source_zip": "/kaggle/working/downloads/essay_scoring_complete_results.zip",
+  "source_train_csv": "/kaggle/input/datasets/abdelrahmanmoh2812/nlnlnlppl/train.csv",
+  "headline_missing_policy": "Missing LLM values are filled with the training-partition criterion mean, matching the original analysis policy; coverage is reported separately."
+}

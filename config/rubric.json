@@ -1,0 +1,92 @@
+{
+  "source_note": "Official ELLIPSE English Proficiency Scoring Rubric, supplied PDF ok.pdf, pages 1-3. Five integer-level descriptors are transcribed from pages 1-2; key-term definitions are transcribed from page 3. Half-point outputs are experimental interpolations between adjacent official integer bands.",
+  "scale": {
+    "min": 1.0,
+    "max": 5.0,
+    "step": 0.5,
+    "official_anchor_levels": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "key_terms": {
+    "phrase": "Multiple word units.",
+    "grammar": "The rules by which words change their forms, including the use of word classes and grammatical morphology in English. Word classes include prepositions, pronouns, nouns, verbs, etc. Grammatical morphology includes third person, plural, possessive, etc.",
+    "syntax": "Structuring sentences according to syntactic rules related to coordinating clauses, developing syntactic phrases (noun, verb, preposition phrases), phrasal and clausal dependency, and transformations such as passives, relative clauses, and negations.",
+    "cohesive_device": "Cohesive devices are used as links between two or more items (e.g., words, phrases, and sentences) in a text to enhance text cohesion. These include the use of conjunctions (and, but, if, on the other hand), transitions (first, next, finally, for example), repetition of words, phrases, and ideas across sentences and paragraphs, and the use of anaphor (pronouns replacing nouns).",
+    "sentence_types": {
+      "simple": "Independent clause.",
+      "complex": "Independent and dependent clauses.",
+      "compound": "Two or more independent clauses."
+    },
+    "chunks": "Multiple words that combine to have a single meaning. Often memorized without knowing what the individual words mean (e.g., 'How are you' or 'Hello').",
+    "lexical_bundles": "Multiple word units that are common in English but are not idiomatic (e.g., 'There is'). More common than collocations.",
+    "collocations": "Two or more words that are often used together (e.g., save time, go to bed, fast food).",
+    "idioms": "Multi-word unit where meaning is not deducible from those of the individual words (e.g., 'kick the bucket', 'rain cats and dogs')."
+  },
+  "criteria": {
+    "cohesion": {
+      "definition": "Text organization and the use of cohesive devices to connect ideas across sentences and paragraphs.",
+      "levels": {
+        "1": "No clear control of organization; cohesive devices not present or unsuccessfully used; presentation of ideas unclear.",
+        "2": "Organization only partially developed with a lack of logical sequencing of ideas; some basic cohesive devices used but with inaccuracy or repetition.",
+        "3": "Organization generally controlled; cohesive devices used but limited in type; repetitive, mechanical, or faulty use of cohesion such as and/or between sentences and paragraphs.",
+        "4": "Organization generally well controlled; a range of cohesive devices used appropriately such as reference and transitional words and phrases to connect ideas; generally appropriate overlap of ideas.",
+        "5": "Text organization consistently well controlled using a variety of effective linguistic features such as reference and transitional words and phrases to connect ideas across sentences and paragraphs; appropriate overlap of ideas."
+      }
+    },
+    "syntax": {
+      "definition": "Structuring sentences according to syntactic rules, including coordinating clauses, developing syntactic phrases, phrasal and clausal dependency, and transformations such as passives, relative clauses, and negations.",
+      "levels": {
+        "1": "Pervasive and basic errors in sentence structure and word order that cause confusion; basic sentences errors are common.",
+        "2": "Some sentence variation used; many sentence structure problems.",
+        "3": "Simple, compound, and complex syntactic structures present although the range may be limited; some apparent errors in sentence formation, especially in more complex sentences.",
+        "4": "Appropriate use of a variety of syntactic structures, such as simple, compound, and complex sentences; occasional errors or inappropriateness in sentence formation.",
+        "5": "Flexible and effective use of a full range of syntactic structures including simple, compound, and complex sentences; there may be rare minor and negligible errors in sentence formation."
+      }
+    },
+    "vocabulary": {
+      "definition": "Range and effective use of vocabulary to convey precise meanings, including topic-related terms and less common lexical items.",
+      "levels": {
+        "1": "Limited vocabulary often inappropriately used; limited control of word choice and form; little attempt to use topic-related terms.",
+        "2": "Narrow range of vocabulary to convey basic and elementary meaning; topic-related terms used inappropriately; errors in word formation and word choice that may distort meanings.",
+        "3": "Minimally adequate range of vocabulary for the topic; no precise use of subtle word meanings; topic-related terms only used occasionally; attempts to use less common vocabulary but with some inaccuracy.",
+        "4": "Sufficient range of vocabulary to allow flexibility and precision; appropriate use of topic-related terms and less common lexical items.",
+        "5": "Wide range of vocabulary flexibly and effectively used to convey precise meanings; skillful use of topic-related terms and less common words; rare negligible inaccuracies in word use."
+      }
+    },
+    "phraseology": {
+      "definition": "Use of multiword units, including idioms, collocations, lexical bundles, and other phrases.",
+      "levels": {
+        "1": "Memorized chunks of language, or simple phrasal patterns predominate; many repetitions and misuses of phrases.",
+        "2": "Narrow range of phrases, such as collocations and lexical bundles, used to convey basic and elementary meaning; many repetitions and/or misuses of phrases.",
+        "3": "Evident use of phrases such as idioms, collocations, and lexical bundles but without much variety; some noticeable repetitions and misuses.",
+        "4": "Appropriate use of a variety of phrases, such as idioms, collocations, and lexical bundles; occasional inaccuracies and colloquialisms.",
+        "5": "Flexible and effective use of a variety of phrases, such as idioms, collocations, and lexical bundles, to convey precise and subtle meanings; rare minor inaccuracies that are negligible."
+      }
+    },
+    "grammar": {
+      "definition": "The rules by which words change their forms, including word classes and grammatical morphology in English.",
+      "levels": {
+        "1": "Errors in grammar and usage throughout.",
+        "2": "Many errors in grammar and usage.",
+        "3": "Some errors in grammar and usage.",
+        "4": "Minimal errors in grammar and usage.",
+        "5": "Command of grammar and usage with few or no errors."
+      }
+    },
+    "conventions": {
+      "definition": "Use of spelling, capitalization, and punctuation conventions to convey meaning.",
+      "levels": {
+        "1": "Minimal use of conventions; spelling, capitalization, and punctuation errors throughout.",
+        "2": "Variable use of conventions; spelling, capitalization, and punctuation errors frequent and distracting.",
+        "3": "Developing use of conventions to convey meaning; errors in spelling, capitalization, and punctuation that are sometimes distracting.",
+        "4": "Generally consistent use of appropriate conventions to convey meaning; spelling, capitalization, and punctuation errors few and not distracting.",
+        "5": "Consistent use of appropriate conventions to convey meaning; spelling, capitalization, and punctuation errors nonexistent or negligible."
+      }
+    }
+  }
+}
