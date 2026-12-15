@@ -1,26 +1,66 @@
 # Reproducing the RQ1 Analysis
 
-This repository asset bundle contains the saved LLM prediction checkpoints, the fixed split, rubric configuration, and exported analysis artifacts for the completed RQ1 experiment.
+This repository can regenerate its analysis tables, figures, and report from the
+six saved prediction checkpoints. **It does not load Qwen and does not rerun
+LLM inference.**
 
-## Contents
+## Requirements
 
-- `config/rubric.json`: ELLIPSE rubric descriptors and score scale used by the experiment.
-- `results/splits/split.json`: fixed train/evaluation ID split used by the experiment.
-- `results/checkpoints/`: six JSONL prediction checkpoints (three prompting conditions × two repeats).
-- `results/tables/`: exported metric, diagnostic, coverage, and error-analysis tables.
-- `results/figures/`: exported plots.
-- `results/reports/`: experiment status and final analysis report.
+- Python 3.10+
+- The original Feedback Prize – English Language Learning (ELLIPSE) `train.csv`
+- The six saved JSONL checkpoints already stored in `results/outputs/`
+- The fixed split at `results/splits/split.json`
 
-## Reproducing the analysis
+Install the analysis dependencies from the repository root:
 
-1. Obtain the Feedback Prize – ELLIPSE `train.csv` from its official Kaggle source. The dataset is not redistributed here.
-2. Keep the six checkpoint filenames unchanged and make them available at the paths expected by the final analysis notebook.
-3. Make `config/rubric.json` and `results/splits/split.json` available at the paths expected by the notebook.
-4. Run only the checkpoint-loading, validation, and analysis sections of the notebook. Do not run the model-loading or inference sections when reproducing the reported analysis from these saved predictions.
-5. Compare regenerated tables and figures with the exported files under `results/`.
+```bash
+python -m pip install -r requirements-reproduce.txt
+```
 
-The saved checkpoints contain predictions for 782 held-out essays in each condition and repeat. The analysis status report records 4,692 valid predictions across all six runs.
+## One-command reproduction
+
+From the repository root, run:
+
+```bash
+python reproduce_results.py --data /path/to/train.csv
+```
+
+For example, if `train.csv` is in the repository root:
+
+```bash
+python reproduce_results.py --data train.csv
+```
+
+The command uses the archived fixed split and the six existing checkpoints:
+
+- `results/outputs/main_full_r0.jsonl`
+- `results/outputs/main_full_r1.jsonl`
+- `results/outputs/main_names_r0.jsonl`
+- `results/outputs/main_names_r1.jsonl`
+- `results/outputs/main_shuffled_r0.jsonl`
+- `results/outputs/main_shuffled_r1.jsonl`
+
+It also fits the Mean and TF-IDF + Ridge baselines using the training partition
+only, then computes QWK, MAE, bootstrap confidence intervals, paired
+comparisons, repeat consistency, score-compression diagnostics, confidence
+and quote diagnostics, criterion correlations, and largest-error examples.
+
+## Generated artifacts
+
+The script writes or refreshes:
+
+- `results/tables/`: QWK, MAE, metric confidence intervals, paired differences,
+  prediction coverage, repeat consistency, diagnostics, human reliability
+  reference, and largest errors.
+- `results/figures/`: QWK by criterion, MAE by criterion, predicted score
+  distributions, and the Full-rubric confusion figure.
+- `results/reports/`: experiment status JSON and final analysis report.
 
 ## Important distinction
 
-Reproducing the analysis from saved checkpoints does not reproduce the original LLM inference. Re-running inference requires the original model, prompt implementation, decoding configuration, and a suitable compute environment.
+This command reproduces the **analysis** from saved predictions. It does not
+reproduce the original model inference. Re-running inference would require
+loading the model and executing the original prompt and decoding pipeline.
+
+The original dataset is not redistributed in this repository. Obtain it from
+its official Kaggle source and comply with the dataset's access and use terms.
