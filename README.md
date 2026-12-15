@@ -265,3 +265,25 @@ The results should not be generalized to all LLMs or essay-scoring systems.
 **Abdelrahman Mohsen**
 
 GitHub: [@Eng-Abdelrahman-Mohsen](https://github.com/Eng-Abdelrahman-Mohsen)
+
+
+## Reproduce the Results
+
+The repository includes an analysis-only script that regenerates the result
+tables, figures, and report from the six saved prediction checkpoints. It does
+**not** load the LLM or rerun inference.
+
+Install dependencies:
+
+```bash
+python -m pip install -r requirements-reproduce.txt
+```
+
+Run one command from the repository root (replace the path with your local
+ELLIPSE `train.csv` location):
+
+```bash
+python reproduce_results.py --data /path/to/train.csv
+```
+
+See [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) for the exact inputs and outputs.
