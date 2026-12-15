@@ -86,7 +86,7 @@ The following table reports the mean performance across all six scoring criteria
 1. The Full Rubric condition achieved the highest QWK among the three LLM prompting conditions.
 2. However, all three LLM conditions achieved QWK values close to zero.
 3. The Ridge TF-IDF baseline substantially outperformed all LLM conditions in both QWK and MAE.
-4. Providing full rubric descriptors did not produce a meaningful improvement in criterion-level scoring under the evaluated experimental setup.
+4. Providing full rubric descriptors did not demonstrate a clear improvement in criterion-level scoring under the evaluated experimental setup.
 5. The shuffled rubric condition showed lower repeat consistency than the other two prompting conditions.
 
 ### Interpretation
